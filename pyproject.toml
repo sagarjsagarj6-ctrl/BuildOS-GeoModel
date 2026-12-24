@@ -1,0 +1,29 @@
+[tool.uv.workspace]
+members = [
+  "apps/api",
+  "packages/canonical_model",
+  "packages/config",
+  "packages/contracts",
+  "packages/image_io",
+]
+
+[tool.uv]
+default-groups = ["dev"]
+
+[dependency-groups]
+dev = [
+  "httpx2>=2.18.1",
+  "pytest>=9.1.1",
+  "ruff>=0.14.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

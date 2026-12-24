@@ -1,0 +1,429 @@
+# Tasks-to-Implementation Traceability Checkpoint
+metadata:
+  generated: "2026-12-24"
+  source_tasks: "plan.md"
+  last_updated: "2026-12-24"
+
+summary:
+  total_tasks: 42
+  completed_tasks: 12
+  in_progress_tasks: 0
+  pending_tasks: 30
+  completion_percentage: 28.57
+
+tasks:
+  - task_id: "T001"
+    description: "Resolve product scope, gates, users, workload, phase evidence, and repository identity."
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "docs/architecture/decision-record.md"
+          changes:
+            - change_type: "added"
+              description: "Records confirmed product scope, repository boundary, phase gate, invariants, and performance-threshold process."
+        - file: "README.md"
+          changes:
+            - change_type: "modified"
+              description: "Identifies the repository as independent UABI and summarizes the MVP."
+        - file: "plan.md"
+          changes:
+            - change_type: "modified"
+              description: "Clarifies model performance thresholds remain release blockers until pilot evidence exists."
+      commit_hash: ""
+      pr_link: ""
+    verification:
+      build_passed: true
+      test_results:
+        command: "Documentation review; no documentation test suite present."
+        passed: 0
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "Model-specific numeric performance cutoffs are intentionally pending a licensed pilot benchmark; no production readiness claim is allowed before they are approved and met."
+    upstream_trace:
+      plan_item: "0.1"
+      requirements: ["REQ-001", "REQ-014", "REQ-016", "REQ-017", "REQ-020", "REQ-021"]
+      full_trace: "REQ-001/014/016/017/020/021 → Phase-0.1 → T001 → decision-record.md"
+  - task_id: "T002"
+    description: "Approve system boundaries and contracts."
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "docs/architecture/system-contracts.md"
+          changes:
+            - change_type: "added"
+              description: "Defines service boundaries, async jobs, REST resource intent, canonical model, coordinate, security, and review contracts."
+      commit_hash: ""
+      pr_link: ""
+    verification:
+      build_passed: true
+      test_results:
+        command: "Documentation review; no documentation test suite present."
+        passed: 0
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "Project owner approved the contracts on 2026-12-23. Concrete storage, queue, identity provider, limits, and production SLOs remain implementation/deployment decisions."
+    upstream_trace:
+      plan_item: "0.2"
+      requirements: ["REQ-001", "REQ-010", "REQ-013", "REQ-015", "REQ-018", "REQ-019", "REQ-020", "REQ-021"]
+      full_trace: "REQ-001/010/013/015/018/019/020/021 → Phase-0.2 → T002 → system-contracts.md"
+  - task_id: "T003"
+    description: "Define data/model governance."
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "docs/data-governance/policy.md"
+          changes:
+            - change_type: "added"
+              description: "Defines customer-data policy, rights evidence, initial taxonomy, annotation quality, leakage-safe splits, and model lineage."
+      commit_hash: ""
+      pr_link: ""
+    verification:
+      build_passed: true
+      test_results:
+        command: "Documentation review; no documentation test suite present."
+        passed: 0
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "Dataset-specific commercial rights and production retention/legal controls require verification before actual data intake/deployment."
+    upstream_trace:
+      plan_item: "0.3"
+      requirements: ["REQ-003", "REQ-004", "REQ-005", "REQ-015", "REQ-016"]
+      full_trace: "REQ-003/004/005/015/016 → Phase-0.3 → T003 → policy.md"
+  - task_id: "T004"
+    description: "Create independent Python project layout, pinned dependencies, CPU development setup, CI, and tests."
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "pyproject.toml, uv.lock, .python-version, .github/workflows/python.yml"
+          changes:
+            - change_type: "added"
+              description: "Defines the uv workspace, locked dependencies, supported runtime, CI, and development tooling."
+        - file: "tests/"
+          changes:
+            - change_type: "added"
+              description: "Provides contract, integration, and unit test suites."
+      commit_hash: ""
+      pr_link: ""
+    verification:
+      build_passed: true
+      test_results:
+        command: "uv sync --locked --group dev; uv run ruff check .; uv run pytest"
+        passed: 26
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "Locked environment sync and lint passed; full test suite passed."
+    upstream_trace:
+      plan_item: "1.1"
+      requirements: ["REQ-001", "REQ-014", "REQ-017", "REQ-021"]
+      full_trace: "REQ-001/014/017/021 → Phase-1.1 → T004 → workspace, CI, tests"
+  - task_id: "T005"
+    description: "Add configuration, structured logging, and documented local setup."
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "packages/config/"
+          changes:
+            - change_type: "added"
+              description: "Provides validated environment settings and structured logging."
+        - file: "docs/operations/development.md"
+          changes:
+            - change_type: "added"
+              description: "Documents setup, local execution, auth, settings, and current limitations."
+        - file: "README.md"
+          changes:
+            - change_type: "modified"
+              description: "Links to the local development guide."
+      commit_hash: ""
+      pr_link: ""
+    verification:
+      build_passed: true
+      test_results:
+        command: "uv run pytest tests/unit/test_config.py"
+        passed: 4
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "Config, local auth safety, and fixed-day retention metadata tests pass."
+    upstream_trace:
+      plan_item: "1.1"
+      requirements: ["REQ-014", "REQ-017"]
+      full_trace: "REQ-014/017 → Phase-1.1 → T005 → config, logging, development guide"
+  - task_id: "T006"
+    description: "Implement versioned API/job and canonical-envelope contracts."
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "packages/contracts/"
+          changes:
+            - change_type: "added"
+              description: "Defines validated versioned API, job, and problem contracts."
+        - file: "packages/canonical_model/"
+          changes:
+            - change_type: "added"
+              description: "Defines the versioned canonical envelope and coordinate semantics."
+      commit_hash: ""
+      pr_link: ""
+    verification:
+      build_passed: true
+      test_results:
+        command: "uv run pytest tests/contracts"
+        passed: 6
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "Contract tests pass; no perception or geometry analysis is implemented."
+    upstream_trace:
+      plan_item: "1.2"
+      requirements: ["REQ-001", "REQ-010", "REQ-013", "REQ-017", "REQ-018", "REQ-019"]
+      full_trace: "REQ-001/010/013/017/018/019 → Phase-1.2 → T006 → contracts and canonical envelope"
+  - task_id: "T007"
+    description: "Implement authorized upload validation, source preservation, job state transitions, retention metadata, and safe PDF/image intake."
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "apps/api/"
+          changes:
+            - change_type: "added"
+              description: "Implements authenticated upload, queued analysis jobs, status/results, and tenant-scoped persistence."
+        - file: "packages/image_io/"
+          changes:
+            - change_type: "added"
+              description: "Validates supported image/PDF input in a timeout-bounded child process."
+      commit_hash: ""
+      pr_link: ""
+    verification:
+      build_passed: true
+      test_results:
+        command: "uv run pytest tests/integration"
+        passed: 15
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "Input bounds, source integrity, tenant access, idempotency, job state, and retention metadata pass. Expiry is recorded, not enforced or deleted."
+    upstream_trace:
+      plan_item: "1.2"
+      requirements: ["REQ-001", "REQ-002", "REQ-015", "REQ-017", "REQ-019"]
+      full_trace: "REQ-001/002/015/017/019 → Phase-1.2 → T007 → API, repository, image intake"
+  - task_id: "T008"
+    description: "Add contract and security tests for malformed/oversized inputs, job transitions, permissions, source immutability, and failure errors."
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "tests/contracts/, tests/integration/, tests/unit/"
+          changes:
+            - change_type: "added"
+              description: "Covers public contracts, malformed/oversized files, authorization, tenant scope, job behavior, source integrity, and retention metadata."
+      commit_hash: ""
+      pr_link: ""
+    verification:
+      build_passed: true
+      test_results:
+        command: "uv run pytest"
+        passed: 26
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "Full test suite passes, including default and fixed-day retention metadata."
+    upstream_trace:
+      plan_item: "1.2"
+      requirements: ["REQ-002", "REQ-014", "REQ-015", "REQ-017", "REQ-019"]
+      full_trace: "REQ-002/014/015/017/019 → Phase-1.2 → T008 → contract/unit/integration tests"
+  - task_id: "T009"
+    description: "Implement rights-aware dataset ingestion, manifests, provenance, and version metadata."
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "training/datasets/registry.py, training/datasets/schemas.py"
+          changes:
+            - change_type: "added"
+              description: "Adds rights-gated immutable dataset versions, provenance, hashes, format inspection, parent lineage, and removal records."
+        - file: "docs/data-governance/policy.md"
+          changes:
+            - change_type: "modified"
+              description: "Documents registry controls, policy limits, and production deletion caveats."
+      commit_hash: ""
+      pr_link: ""
+    verification:
+      build_passed: true
+      test_results:
+        command: "uv run --locked pytest"
+        passed: 33
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "Full test suite, repository lint, and all workspace package builds pass."
+    upstream_trace:
+      plan_item: "2.1"
+      requirements: ["REQ-003", "REQ-004", "REQ-015", "REQ-016"]
+      full_trace: "REQ-003/004/015/016 → Phase-2.1 → T009 → rights-aware dataset manifests"
+  - task_id: "T010"
+    description: "Reject unlicensed, unsupported, corrupt, and invalid dataset inputs."
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "training/datasets/registry.py, tests/unit/test_dataset_contracts.py, tests/integration/test_dataset_workflow.py"
+          changes:
+            - change_type: "added"
+              description: "Rejects missing usage permissions and malformed media; removes failed staging data and checks manifest/file integrity."
+      commit_hash: ""
+      pr_link: ""
+    verification:
+      build_passed: true
+      test_results:
+        command: "uv run --locked pytest tests/unit/test_dataset_contracts.py tests/integration/test_dataset_workflow.py"
+        passed: 7
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "Rights, explicit customer consent, unsupported input, and digest-tampering rejection are covered."
+    upstream_trace:
+      plan_item: "2.1"
+      requirements: ["REQ-003", "REQ-004", "REQ-015", "REQ-016"]
+      full_trace: "REQ-003/004/015/016 → Phase-2.1 → T010 → input rejection and integrity tests"
+  - task_id: "T011"
+    description: "Define and validate versioned architectural annotation schemas."
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "packages/contracts/src/uabi_contracts/annotations/"
+          changes:
+            - change_type: "added"
+              description: "Defines taxonomy 0.1.0, ambiguity, geometry, source references, text/dimension observations, and relationships."
+        - file: "packages/image_io/src/uabi_image_io/"
+          changes:
+            - change_type: "modified"
+              description: "Reports validated per-page dimensions for raster and normalized PDF page-local coordinates."
+      commit_hash: ""
+      pr_link: ""
+    verification:
+      build_passed: true
+      test_results:
+        command: "uv run --locked pytest tests/unit/test_dataset_contracts.py tests/unit/test_image_inspector.py"
+        passed: 3
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "Schema tests cover label compatibility, required ambiguity/source data, dimensions, and polygon validity."
+    upstream_trace:
+      plan_item: "2.2"
+      requirements: ["REQ-004", "REQ-005", "REQ-006", "REQ-016"]
+      full_trace: "REQ-004/005/006/016 → Phase-2.2 → T011 → versioned annotation contracts"
+  - task_id: "T012"
+    description: "Implement annotation adjudication and leakage-safe dataset splits."
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "training/datasets/annotations.py, training/datasets/splits.py"
+          changes:
+            - change_type: "added"
+              description: "Adds append-only annotation revisions/review events and rights-aware building/source-grouped split manifests."
+        - file: "tests/integration/test_dataset_workflow.py"
+          changes:
+            - change_type: "added"
+              description: "Covers source bounds, reviewer workflow, stale revisions, lineage leakage, permissions, and frozen split digests."
+      commit_hash: ""
+      pr_link: ""
+    verification:
+      build_passed: true
+      test_results:
+        command: "uv run --locked pytest tests/integration/test_dataset_workflow.py"
+        passed: 5
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "Review actions use expected revisions; all annotation snapshots and split identities remain reproducible."
+    upstream_trace:
+      plan_item: "2.2"
+      requirements: ["REQ-004", "REQ-005", "REQ-006", "REQ-016"]
+      full_trace: "REQ-004/005/006/016 → Phase-2.2 → T012 → review history and leakage-safe splits"
+
+pending_tasks:
+  - {task_id: "T013", description: "Implement reversible preprocessing with coordinate transforms.", blocked_by: ["T004"], priority: "P1"}
+  - {task_id: "T014", description: "Test transform provenance and source-coordinate round trips.", blocked_by: ["T013"], priority: "P1"}
+  - {task_id: "T015", description: "Implement reproducible U-Net baseline training and evaluation.", blocked_by: ["T009", "T012"], priority: "P1"}
+  - {task_id: "T016", description: "Compare approved model candidates and publish measured results.", blocked_by: ["T015"], priority: "P1"}
+  - {task_id: "T017", description: "Implement supported detections/OCR with provenance and uncertainty.", blocked_by: ["T015"], priority: "P1"}
+  - {task_id: "T018", description: "Test inference and output contracts on unseen drawings.", blocked_by: ["T017"], priority: "P1"}
+  - {task_id: "T019", description: "Implement canonical schema, IDs, serialization, and validation.", blocked_by: ["T006"], priority: "P1"}
+  - {task_id: "T020", description: "Test canonical schema compatibility and unknown geometry semantics.", blocked_by: ["T019"], priority: "P1"}
+  - {task_id: "T021", description: "Implement topology graph extraction.", blocked_by: ["T017", "T019"], priority: "P1"}
+  - {task_id: "T022", description: "Test irregular rooms, openings, invalid polygons, and provenance.", blocked_by: ["T021"], priority: "P1"}
+  - {task_id: "T023", description: "Implement explainable geometry and topology validation.", blocked_by: ["T021"], priority: "P1"}
+  - {task_id: "T024", description: "Benchmark false positives and topology-detection performance.", blocked_by: ["T023"], priority: "P1"}
+  - {task_id: "T025", description: "Implement immutable correction proposal lifecycle.", blocked_by: ["T023"], priority: "P1"}
+  - {task_id: "T026", description: "Test no silent closure or verification of uncertain geometry.", blocked_by: ["T025"], priority: "P1"}
+  - {task_id: "T027", description: "Build the standalone review interface.", blocked_by: ["T025"], priority: "P1"}
+  - {task_id: "T028", description: "Test review accessibility, authorization, edit validation, and conflicts.", blocked_by: ["T027"], priority: "P1"}
+  - {task_id: "T029", description: "Persist undo/redo, immutable approval snapshots, audit, and governed feedback.", blocked_by: ["T025"], priority: "P1"}
+  - {task_id: "T030", description: "Generate editable vector and structured geometry from approved model.", blocked_by: ["T019", "T029"], priority: "P1"}
+  - {task_id: "T031", description: "Preserve element links and interpretation/approval distinctions.", blocked_by: ["T030"], priority: "P1"}
+  - {task_id: "T032", description: "Test 2D scale, units, geometry, export, and tolerances.", blocked_by: ["T030"], priority: "P1"}
+  - {task_id: "T033", description: "Generate 3D geometry from the canonical model.", blocked_by: ["T019", "T029"], priority: "P2"}
+  - {task_id: "T034", description: "Test 3D mesh, missing dimensions, links, and alignment.", blocked_by: ["T033"], priority: "P2"}
+  - {task_id: "T035", description: "Expose public versioned API operations.", blocked_by: ["T006"], priority: "P1"}
+  - {task_id: "T036", description: "Implement approved API/job lifecycle and security policies.", blocked_by: ["T035"], priority: "P1"}
+  - {task_id: "T037", description: "Publish SDK and API documentation.", blocked_by: ["T035"], priority: "P1"}
+  - {task_id: "T038", description: "Build independent external-consumer integration sample.", blocked_by: ["T037"], priority: "P1"}
+  - {task_id: "T039", description: "Run frozen corpus and publish measured evidence.", blocked_by: ["T018", "T022", "T032"], priority: "P1"}
+  - {task_id: "T040", description: "Test recovery/resource limits and compare results to gates.", blocked_by: ["T036"], priority: "P1"}
+  - {task_id: "T041", description: "Package deployment, monitoring, rollback, controls, and recovery docs.", blocked_by: ["T036"], priority: "P1"}
+  - {task_id: "T042", description: "Publish evidence-based GO/BLOCKED readiness report.", blocked_by: ["T039", "T040", "T041"], priority: "P1"}
+
+untracked_changes: []
+traceability_chain:
+  - chain_id: "TRACE-P0-001"
+    requirement: "REQ-001"
+    plan_phase: "Phase-0"
+    plan_item: "0.1"
+    tasks: ["T001"]
+    files: ["README.md", "docs/architecture/decision-record.md", "plan.md"]
+    status: "complete"
+  - chain_id: "TRACE-P0-002"
+    requirement: "REQ-010"
+    plan_phase: "Phase-0"
+    plan_item: "0.2"
+    tasks: ["T002"]
+    files: ["docs/architecture/system-contracts.md"]
+    status: "complete"
+  - chain_id: "TRACE-P0-003"
+    requirement: "REQ-015"
+    plan_phase: "Phase-0"
+    plan_item: "0.3"
+    tasks: ["T003"]
+    files: ["docs/data-governance/policy.md", "docs/architecture/system-contracts.md"]
+    status: "complete"
+  - chain_id: "TRACE-P1-001"
+    requirement: "REQ-001"
+    plan_phase: "Phase-1"
+    plan_item: "1.1"
+    tasks: ["T004", "T005"]
+    files: ["pyproject.toml", ".github/workflows/python.yml", "packages/config/", "docs/operations/development.md"]
+    status: "complete"
+  - chain_id: "TRACE-P1-002"
+    requirement: "REQ-010"
+    plan_phase: "Phase-1"
+    plan_item: "1.2"
+    tasks: ["T006"]
+    files: ["packages/contracts/", "packages/canonical_model/"]
+    status: "complete"
+  - chain_id: "TRACE-P1-003"
+    requirement: "REQ-015"
+    plan_phase: "Phase-1"
+    plan_item: "1.2"
+    tasks: ["T007", "T008"]
+    files: ["apps/api/", "packages/image_io/", "tests/integration/"]
+    status: "complete"
+
+validation:
+  passed: true
+  errors: []
+  warnings:
+    - "Model-specific numerical thresholds are pending a rights-cleared pilot dataset and remain a release blocker."
+    - "Analysis jobs remain queued because no worker or perception model is implemented in Phase 1."
+    - "Production identity integration and OS-level parser sandboxing are not implemented."
+    - "Retention expiry is recorded, but automatic deletion and a user-facing deletion operation are not implemented."
+  blocking_issues: []

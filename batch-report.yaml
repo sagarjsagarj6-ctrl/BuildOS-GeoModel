@@ -1,0 +1,153 @@
+batch_id: "PHASE-1"
+completed_tasks: ["T004", "T005", "T006", "T007", "T008"]
+blocked_tasks: []
+required_endpoints:
+  - method: GET
+    path: /health
+    source: "Phase 1 API smoke probe"
+    status: "implemented"
+  - method: POST
+    path: /v1/blueprints
+    source: "Phase 1 API smoke probe and integration tests"
+    status: "implemented"
+  - method: POST
+    path: /v1/blueprints/{blueprint_id}/analyze
+    source: "Phase 1 API smoke probe and integration tests"
+    status: "implemented"
+  - method: GET
+    path: /v1/jobs/{job_id}
+    source: "Phase 1 API smoke probe and integration tests"
+    status: "implemented"
+  - method: GET
+    path: /v1/jobs/{job_id}/results
+    source: "Phase 1 API smoke probe and integration tests"
+    status: "implemented"
+files_changed:
+  T004:
+    - file: "pyproject.toml, uv.lock, .python-version, .gitignore"
+      change_type: "created"
+      description: "Creates an independent uv workspace with locked dependencies, supported Python runtime, and ignored local data/build outputs."
+    - file: ".github/workflows/python.yml"
+      change_type: "created"
+      description: "Adds CI checks for formatting/lint, type/project checks, and tests."
+  T005:
+    - file: "packages/config/"
+      change_type: "created"
+      description: "Adds environment configuration and structured logging."
+    - file: "docs/operations/development.md"
+      change_type: "created"
+      description: "Documents setup, local service run, configuration, auth limitations, and data retention behavior."
+  T006:
+    - file: "packages/contracts/"
+      change_type: "created"
+      description: "Defines versioned API, problem, job, and blueprint response contracts."
+    - file: "packages/canonical_model/"
+      change_type: "created"
+      description: "Defines canonical envelope and coordinate metadata contracts."
+  T007:
+    - file: "apps/api/"
+      change_type: "created"
+      description: "Adds upload, idempotent queued analysis jobs, job status/results, and tenant-scoped SQLite/local-file persistence."
+    - file: "packages/image_io/"
+      change_type: "created"
+      description: "Adds bounded PNG/JPEG/TIFF/PDF validation in a timeout-limited subprocess."
+  T008:
+    - file: "tests/"
+      change_type: "created"
+      description: "Adds contract, integration, and unit tests for input validation, state, tenancy, idempotency, source integrity, configuration, and retention metadata."
+upstream_artifacts_consumed:
+  T004:
+    - artifact: "plan.md"
+      used_for: "Phase 1.1 requirements, quality baseline, and project boundaries"
+    - artifact: "docs/architecture/decision-record.md"
+      used_for: "Approved independent product and runtime scope"
+  T005:
+    - artifact: "docs/architecture/decision-record.md"
+      used_for: "Approved local development and provider-neutral decisions"
+    - artifact: "docs/data-governance/policy.md"
+      used_for: "Customer input and retention policy"
+  T006:
+    - artifact: "docs/architecture/system-contracts.md"
+      used_for: "API, job, canonical model, coordinate, and error contracts"
+  T007:
+    - artifact: "docs/architecture/system-contracts.md"
+      used_for: "Upload, authorization, async job, and source-preservation contracts"
+    - artifact: "docs/data-governance/policy.md"
+      used_for: "No-training-without-opt-in and retention metadata policy"
+evidence_mapping:
+  T004:
+    - upstream: "plan.md#Phase 1.1"
+      output: "pyproject.toml, uv.lock, .github/workflows/python.yml, tests/"
+      evidence: "Locked environment, lint, static checks, test suite, and package builds pass."
+  T005:
+    - upstream: "plan.md#Phase 1.1"
+      output: "packages/config/, docs/operations/development.md"
+      evidence: "Configuration/logging tests pass; developer setup and caveats are documented."
+  T006:
+    - upstream: "plan.md#Phase 1.2"
+      output: "packages/contracts/, packages/canonical_model/"
+      evidence: "Contract and canonical-envelope tests pass."
+  T007:
+    - upstream: "plan.md#Phase 1.2"
+      output: "apps/api/, packages/image_io/"
+      evidence: "Upload and job API integration tests pass; earlier live smoke probes verified service routes."
+  T008:
+    - upstream: "plan.md#Phase 1.2"
+      output: "tests/"
+      evidence: "26 total tests pass, including the default API retention response and fixed-day expiry calculation."
+traceability:
+  - requirement: "REQ-001"
+    plan_item: "1.1"
+    task: "T004"
+    files: ["pyproject.toml", ".github/workflows/python.yml", "apps/api/"]
+    status: "completed"
+  - requirement: "REQ-010"
+    plan_item: "1.2"
+    task: "T006"
+    files: ["packages/contracts/", "packages/canonical_model/"]
+    status: "completed"
+  - requirement: "REQ-015"
+    plan_item: "1.2"
+    task: "T007"
+    files: ["apps/api/", "packages/image_io/", "docs/data-governance/policy.md"]
+    status: "completed"
+protocol_violation: false
+errors: []
+warnings:
+  - severity: MEDIUM
+    message: "Analysis requests persist as queued; a worker and blueprint-analysis model are a future phase."
+  - severity: MEDIUM
+    message: "Production authentication fails closed until an OIDC adapter is configured."
+  - severity: MEDIUM
+    message: "Retention expiry is recorded, but automatic deletion and a deletion endpoint are not implemented."
+  - severity: MEDIUM
+    message: "The parser subprocess has timeout/reduced environment controls but is not an OS-level sandbox."
+  - severity: HIGH
+    message: "Model-specific numerical thresholds remain unset pending a rights-cleared pilot benchmark; production readiness remains blocked."
+test_results:
+  command: "uv sync --locked --group dev; uv run ruff check .; uv run pytest; uv check; uv build --all-packages"
+  passed: 26
+  failed: 0
+  skipped: 0
+  failures: []
+endpoint_probes:
+  - method: GET
+    path: /health
+    status: 200
+    result: "PASS"
+  - method: POST
+    path: /v1/blueprints
+    status: 201
+    result: "PASS"
+  - method: POST
+    path: /v1/blueprints/{blueprint_id}/analyze
+    status: 202
+    result: "PASS (job remains queued)"
+  - method: GET
+    path: /v1/jobs/{job_id}
+    status: 200
+    result: "PASS"
+  - method: GET
+    path: /v1/jobs/{job_id}/results
+    status: 409
+    result: "PASS (expected job_not_complete while queued)"

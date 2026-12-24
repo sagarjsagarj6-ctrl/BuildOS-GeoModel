@@ -1,0 +1,27 @@
+[project]
+name = "uabi-api"
+version = "0.1.0"
+description = "Independent UABI REST API and local job foundation"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "fastapi>=0.168.4",
+  "python-multipart>=0.0.20",
+  "uabi-canonical-model",
+  "uabi-config",
+  "uabi-contracts",
+  "uabi-image-io",
+  "uvicorn[standard]>=0.52.1",
+]
+
+[tool.uv.sources]
+uabi-canonical-model = { workspace = true }
+uabi-config = { workspace = true }
+uabi-contracts = { workspace = true }
+uabi-image-io = { workspace = true }
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/uabi_api"]

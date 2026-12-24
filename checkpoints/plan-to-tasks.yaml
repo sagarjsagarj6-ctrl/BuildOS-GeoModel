@@ -1,0 +1,165 @@
+# Plan-to-Tasks Traceability Checkpoint
+metadata:
+  generated: "2026-12-23"
+  source_plan: "plan.md"
+  target_tasks: "plan.md (inline Task Breakdown)"
+
+summary:
+  total_plan_items: 24
+  covered_plan_items: 24
+  missing_plan_items: 0
+  coverage_percentage: 100.0
+  total_tasks_generated: 42
+  orphan_tasks: 0
+
+phases:
+  - phase_id: "Phase-0"
+    phase_name: "Scope, Research, and Architecture Gate"
+    items:
+      - item_id: "0.1"
+        description: "Confirm product scope and measurable release gates"
+        tasks: [{task_id: "T001",         description: "Resolve MVP, zero-tolerance gates, threshold protocol, users, workload, phase evidence, and repository identity."}]
+      - item_id: "0.2"
+        description: "Approve system boundaries and contracts"
+        tasks: [{task_id: "T002", description: "Approve architecture, schema, API/job, security, review, and compatibility contracts."}]
+      - item_id: "0.3"
+        description: "Define data and model governance"
+        tasks: [{task_id: "T003", description: "Approve rights, consent, annotation, splits, lineage, and feedback rules."}]
+  - phase_id: "Phase-1"
+    phase_name: "Independent Repository and Shared Foundations"
+    items:
+      - item_id: "1.1"
+        description: "Establish repository, environments, and quality baseline"
+        tasks:
+          - {task_id: "T004", description: "Create repository, environments, CI, and test harness."}
+          - {task_id: "T005", description: "Add configuration, logging, and local setup docs."}
+      - item_id: "1.2"
+        description: "Implement shared contracts and secure job foundation"
+        tasks:
+          - {task_id: "T006", description: "Implement versioned contracts and canonical envelope."}
+          - {task_id: "T007", description: "Implement validated upload, source preservation, job lifecycle, and safe intake."}
+          - {task_id: "T008", description: "Test malformed input, job transitions, permissions, integrity, and errors."}
+  - phase_id: "Phase-2"
+    phase_name: "Dataset and Annotation Infrastructure"
+    items:
+      - item_id: "2.1"
+        description: "Build rights-aware ingestion and dataset registry"
+        tasks:
+          - {task_id: "T009", description: "Implement rights-aware ingestion and dataset manifests."}
+          - {task_id: "T010", description: "Reject/quarantine missing rights and invalid inputs."}
+      - item_id: "2.2"
+        description: "Define annotations, review, and leakage-safe splits"
+        tasks:
+          - {task_id: "T011", description: "Define versioned annotation schemas."}
+          - {task_id: "T012", description: "Implement annotation adjudication and leakage-safe splits."}
+  - phase_id: "Phase-3"
+    phase_name: "Image Intake and Perception Baseline"
+    items:
+      - item_id: "3.1"
+        description: "Implement deterministic image preparation"
+        tasks:
+          - {task_id: "T013", description: "Implement reversible preprocessing with coordinate transforms."}
+          - {task_id: "T014", description: "Test transform provenance and coordinate round trips."}
+      - item_id: "3.2"
+        description: "Train and evaluate a genuine perception baseline"
+        tasks:
+          - {task_id: "T015", description: "Implement reproducible U-Net baseline and evaluation."}
+          - {task_id: "T016", description: "Compare approved models and report measured results."}
+      - item_id: "3.3"
+        description: "Add recognition/OCR outputs with uncertainty"
+        tasks:
+          - {task_id: "T017", description: "Implement supported detections/OCR with provenance and uncertainty."}
+          - {task_id: "T018", description: "Test unseen-drawing inference/output contracts."}
+  - phase_id: "Phase-4"
+    phase_name: "Canonical Model and Topology"
+    items:
+      - item_id: "4.1"
+        description: "Implement versioned canonical architectural model"
+        tasks:
+          - {task_id: "T019", description: "Implement canonical schema, IDs, serialization, and validation."}
+          - {task_id: "T020", description: "Test compatibility and unknown geometry semantics."}
+      - item_id: "4.2"
+        description: "Extract graph, boundaries, and spatial relationships"
+        tasks:
+          - {task_id: "T021", description: "Implement topology graph extraction."}
+          - {task_id: "T022", description: "Test irregular rooms, openings, invalid polygons, and provenance."}
+  - phase_id: "Phase-5"
+    phase_name: "Topology Validation and Correction Suggestions"
+    items:
+      - item_id: "5.1"
+        description: "Add explainable validation rules"
+        tasks:
+          - {task_id: "T023", description: "Implement explainable geometry/topology validation."}
+          - {task_id: "T024", description: "Benchmark false positives and detection performance."}
+      - item_id: "5.2"
+        description: "Add provenance-preserving correction proposals"
+        tasks:
+          - {task_id: "T025", description: "Implement immutable correction proposal lifecycle."}
+          - {task_id: "T026", description: "Test no silent closure or verification of uncertain geometry."}
+  - phase_id: "Phase-6"
+    phase_name: "Human Review and Revision Workflow"
+    items:
+      - item_id: "6.1"
+        description: "Build the selected review client and review API"
+        tasks:
+          - {task_id: "T027", description: "Build approved review interface."}
+          - {task_id: "T028", description: "Test accessibility, authorization, validation, and conflicts."}
+      - item_id: "6.2"
+        description: "Persist approvals, history, and feedback safely"
+        tasks: [{task_id: "T029", description: "Persist undo/redo, approval snapshots, audit, and governed feedback."}]
+  - phase_id: "Phase-7"
+    phase_name: "Editable Vector and 2D Reconstruction"
+    items:
+      - item_id: "7.1"
+        description: "Generate editable vectors from approved model geometry"
+        tasks:
+          - {task_id: "T030", description: "Generate editable vector and structured geometry."}
+          - {task_id: "T031", description: "Preserve element links and interpretation/approval distinctions."}
+      - item_id: "7.2"
+        description: "Validate 2D geometry and coordinate fidelity"
+        tasks: [{task_id: "T032", description: "Test scale, units, geometry, export, and tolerances."}]
+  - phase_id: "Phase-8"
+    phase_name: "3D Geometry"
+    items:
+      - item_id: "8.1"
+        description: "Reconstruct and validate 3D from the same verified model"
+        tasks:
+          - {task_id: "T033", description: "Generate 3D geometry from canonical model."}
+          - {task_id: "T034", description: "Test mesh, missing dimensions, element links, and alignment."}
+  - phase_id: "Phase-9"
+    phase_name: "Public API, Async Lifecycle, and SDK"
+    items:
+      - item_id: "9.1"
+        description: "Publish versioned API and independent integration path"
+        tasks:
+          - {task_id: "T035", description: "Expose public versioned API operations."}
+          - {task_id: "T036", description: "Implement approved API/job lifecycle and security policies."}
+      - item_id: "9.2"
+        description: "Release SDK and test external-consumer independence"
+        tasks:
+          - {task_id: "T037", description: "Publish SDK and API docs."}
+          - {task_id: "T038", description: "Build independent external-consumer sample."}
+  - phase_id: "Phase-10"
+    phase_name: "End-to-End Validation and Production Readiness"
+    items:
+      - item_id: "10.1"
+        description: "Run representative end-to-end benchmark and failure tests"
+        tasks:
+          - {task_id: "T039", description: "Run frozen corpus and publish measured evidence."}
+          - {task_id: "T040", description: "Test recovery/resource limits and compare to gates."}
+      - item_id: "10.2"
+        description: "Harden deployment, monitoring, and recovery"
+        tasks: [{task_id: "T041", description: "Package deployment, monitoring, rollback, controls, and recovery docs."}]
+      - item_id: "10.3"
+        description: "Produce readiness evidence and gated handoff"
+        tasks: [{task_id: "T042", description: "Publish evidence-based GO/BLOCKED report."}]
+
+missing_plan_items: []
+orphan_tasks: []
+upstream_trace: []
+validation:
+  passed: true
+  errors: []
+  warnings:
+    - "Coverage is based on the 22 plan items and 42 inline tasks in plan.md."
+    - "Phase 0 approval is a hard prerequisite for implementation."

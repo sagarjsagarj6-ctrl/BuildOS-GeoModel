@@ -1,0 +1,191 @@
+# Spec-to-Plan Traceability Checkpoint
+metadata:
+  generated: "2026-12-23"
+  source_spec: "ideation.md"
+  target_plan: "plan.md"
+  note: "The source has no REQ-XXX identifiers; IDs are derived in plan.md. REQ-015..REQ-021 are proposed gap-closing requirements."
+
+summary:
+  total_requirements: 21
+  covered_requirements: 21
+  missing_requirements: 0
+  coverage_percentage: 100.0
+
+requirements:
+  - req_id: "REQ-001"
+    req_description: "Independent, modular system for external consumers"
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-1"
+      phase_name: "Independent Repository and Shared Foundations"
+      items: ["0.1", "0.2", "1.1", "1.2", "9.1", "9.2", "10.2"]
+    notes: "Includes resolving the README/product identity mismatch."
+  - req_id: "REQ-002"
+    req_description: "Process imperfect blueprint image/PDF inputs with traceable preprocessing"
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-1"
+      phase_name: "Independent Repository and Shared Foundations"
+      items: ["1.2", "3.1"]
+    notes: ""
+  - req_id: "REQ-003"
+    req_description: "Use traceable datasets/checkpoints with verified commercial rights"
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-2"
+      phase_name: "Dataset and Annotation Infrastructure"
+      items: ["0.3", "2.1"]
+    notes: ""
+  - req_id: "REQ-004"
+    req_description: "Versioned annotation, human review, validation, and leakage-safe splits"
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-2"
+      phase_name: "Dataset and Annotation Infrastructure"
+      items: ["0.3", "2.2"]
+    notes: ""
+  - req_id: "REQ-005"
+    req_description: "Recognize supported elements/OCR with confidence and model provenance"
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-3"
+      phase_name: "Image Intake and Perception Baseline"
+      items: ["2.2", "3.2", "3.3"]
+    notes: ""
+  - req_id: "REQ-006"
+    req_description: "Extract and reason over topology and spatial relationships"
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-4"
+      phase_name: "Canonical Model and Topology"
+      items: ["2.2", "4.2", "5.1"]
+    notes: ""
+  - req_id: "REQ-007"
+    req_description: "Explain and review corrections without silent geometry/topology changes"
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-5"
+      phase_name: "Topology Validation and Correction Suggestions"
+      items: ["5.1", "5.2", "6.1"]
+    notes: ""
+  - req_id: "REQ-008"
+    req_description: "Reconstruct editable vectors traceable to source elements"
+    priority: "P2"
+    plan_mapping:
+      phase: "Phase-7"
+      phase_name: "Editable Vector and 2D Reconstruction"
+      items: ["7.1"]
+    notes: ""
+  - req_id: "REQ-009"
+    req_description: "Human approval, edit, undo/redo, provenance, and revision history"
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-6"
+      phase_name: "Human Review and Revision Workflow"
+      items: ["5.2", "6.1", "6.2"]
+    notes: ""
+  - req_id: "REQ-010"
+    req_description: "Versioned, technology-independent canonical model shared by outputs"
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-4"
+      phase_name: "Canonical Model and Topology"
+      items: ["0.2", "1.2", "4.1", "4.2", "7.1", "8.1"]
+    notes: "Canonical contract is intentionally moved before downstream consumers."
+  - req_id: "REQ-011"
+    req_description: "Editable 2D geometry from approved canonical geometry"
+    priority: "P2"
+    plan_mapping:
+      phase: "Phase-7"
+      phase_name: "Editable Vector and 2D Reconstruction"
+      items: ["7.1", "7.2"]
+    notes: ""
+  - req_id: "REQ-012"
+    req_description: "3D geometry from the same verified geometry with measurable alignment"
+    priority: "P2"
+    plan_mapping:
+      phase: "Phase-8"
+      phase_name: "3D Geometry"
+      items: ["8.1"]
+    notes: ""
+  - req_id: "REQ-013"
+    req_description: "Documented versioned API, async processing, and SDK"
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-9"
+      phase_name: "Public API, Async Lifecycle, and SDK"
+      items: ["0.2", "1.2", "9.1", "9.2"]
+    notes: "Contract decisions occur in Phase 0; public integration is delivered in Phase 9."
+  - req_id: "REQ-014"
+    req_description: "Automated tests and evidence-based phase/final acceptance"
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-10"
+      phase_name: "End-to-End Validation and Production Readiness"
+      items: ["0.1", "3.2", "7.2", "8.1", "10.1", "10.3"]
+    notes: ""
+  - req_id: "REQ-015"
+    req_description: "Secure handling, access control, and lifecycle governance for sensitive/untrusted input"
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-1"
+      phase_name: "Independent Repository and Shared Foundations"
+      items: ["0.2", "0.3", "1.2", "2.1", "5.2", "6.2", "9.1", "10.2"]
+    notes: "Proposed gap-closing requirement G-04/G-06."
+  - req_id: "REQ-016"
+    req_description: "Numeric quality gates and reproducible benchmark evidence"
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-0"
+      phase_name: "Scope, Research, and Architecture Gate"
+      items: ["0.1", "0.3", "2.1", "2.2", "3.2", "5.1", "7.2", "8.1", "10.1", "10.3"]
+    notes: "Proposed gap-closing requirement G-03."
+  - req_id: "REQ-017"
+    req_description: "Operational objectives, monitoring, failure/recovery, and resource bounds"
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-0"
+      phase_name: "Scope, Research, and Architecture Gate"
+      items: ["0.1", "1.1", "1.2", "9.1", "10.2", "10.3"]
+    notes: "Proposed gap-closing requirement G-04/G-11."
+  - req_id: "REQ-018"
+    req_description: "Explicit units, coordinate calibration, and uncertainty semantics"
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-0"
+      phase_name: "Scope, Research, and Architecture Gate"
+      items: ["0.2", "3.1", "3.3", "4.1", "4.2", "7.1", "7.2", "8.1", "10.1"]
+    notes: "Proposed gap-closing requirement G-05."
+  - req_id: "REQ-019"
+    req_description: "Reliable job/API lifecycle and SDK compatibility"
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-0"
+      phase_name: "Scope, Research, and Architecture Gate"
+      items: ["0.2", "1.2", "9.1", "9.2", "10.1"]
+    notes: "Proposed gap-closing requirement G-09."
+  - req_id: "REQ-020"
+    req_description: "Defined review-client, access, concurrency, and accessibility behavior"
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-0"
+      phase_name: "Scope, Research, and Architecture Gate"
+      items: ["0.1", "0.2", "6.1", "6.2"]
+    notes: "Proposed gap-closing requirement G-10."
+  - req_id: "REQ-021"
+    req_description: "Resolve repository identity and preserve independent consumer boundary"
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-0"
+      phase_name: "Scope, Research, and Architecture Gate"
+      items: ["0.1", "0.2", "1.1", "9.1", "9.2", "10.2"]
+    notes: "Proposed gap-closing requirement G-12."
+
+missing_requirements: []
+orphan_plan_items: []
+validation:
+  passed: true
+  errors: []
+  warnings:
+    - "Derived requirement IDs and proposed additions require Phase 0 approval."
+    - "Phase 0 architecture and numeric gates are prerequisites; implementation must remain blocked until approved."
