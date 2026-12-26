@@ -5,6 +5,7 @@ members = [
   "packages/config",
   "packages/contracts",
   "packages/image_io",
+  "packages/perception",
 ]
 
 [tool.uv]
@@ -15,6 +16,9 @@ dev = [
   "httpx2>=2.18.1",
   "pytest>=9.1.1",
   "ruff>=0.14.0",
+]
+training = [
+  "torch>=2.6.0",
 ]
 
 [tool.pytest.ini_options]

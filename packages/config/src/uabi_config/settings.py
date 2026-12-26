@@ -24,3 +24,17 @@ class Settings(BaseSettings):
     max_pixels: int = Field(default=100_000_000, gt=0)
     inspection_timeout_seconds: float = Field(default=5.0, gt=0)
     retention_days: int | None = Field(default=None, gt=0)
+    perception_checkpoint: Path | None = None
+    perception_checkpoint_digest: str | None = Field(default=None, pattern=r"^[a-f0-9]{64}$")
+    perception_device: str = "cpu"
+    ocr_executable: str = "tesseract"
+    ocr_language: str = "eng"
+    ocr_tessdata_dir: Path | None = None
+    ocr_expected_engine_digest: str | None = Field(default=None, pattern=r"^[a-f0-9]{64}$")
+    ocr_expected_language_data_digest: str | None = Field(default=None, pattern=r"^[a-f0-9]{64}$")
+    ocr_language_data_version: str = "unverified"
+    ocr_engine_license: str = "unverified"
+    ocr_language_data_license: str = "unverified"
+    ocr_engine_license_verified: bool = False
+    ocr_language_data_license_verified: bool = False
+    ocr_timeout_seconds: float = Field(default=30.0, gt=0)

@@ -1,0 +1,216 @@
+{
+  "captured_at_utc": "2026-12-26T05:58:42.960875+00:00",
+  "fixture": "authored synthetic floor plan, 1400x900 RGB",
+  "observations": [
+    {
+      "block_id": 1,
+      "confidence": 0.96691109,
+      "engine_binary_digest": "c66f0f12ed76f6aa455dac97684bbc86756d6a732380bee09122454cfda3f420",
+      "engine_license": "unverified",
+      "engine_name": "tesseract",
+      "engine_version": "5.5.3.20260724",
+      "engine_version_verified": true,
+      "geometry": {
+        "coordinate_frame": "source_pixel_top_left",
+        "kind": "polygon",
+        "points": [
+          {
+            "x": 266.0,
+            "y": 272.0
+          },
+          {
+            "x": 626.0,
+            "y": 272.0
+          },
+          {
+            "x": 626.0,
+            "y": 328.0
+          },
+          {
+            "x": 266.0,
+            "y": 328.0
+          }
+        ]
+      },
+      "language": "eng",
+      "language_data_digest": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+      "language_data_license": "unverified",
+      "language_data_version": "unverified",
+      "language_data_version_verified": false,
+      "license_verified": false,
+      "line_id": 1,
+      "observation_id": "acd216b9-0511-41bf-8e4c-8196f5258d02",
+      "paragraph_id": 1,
+      "preprocessing_version": "0.1.0",
+      "raw_text": "BEDROOM",
+      "source_digest": "f6beac328306a9993cd569e4e4a0ace8dac3ec102cddd7c47fc78b2ee2a46dab",
+      "source_id": "synthetic-floor-plan-v1",
+      "source_page_index": 0,
+      "word_index": 1
+    },
+    {
+      "block_id": 1,
+      "confidence": 0.96440704,
+      "engine_binary_digest": "c66f0f12ed76f6aa455dac97684bbc86756d6a732380bee09122454cfda3f420",
+      "engine_license": "unverified",
+      "engine_name": "tesseract",
+      "engine_version": "5.5.3.20260724",
+      "engine_version_verified": true,
+      "geometry": {
+        "coordinate_frame": "source_pixel_top_left",
+        "kind": "polygon",
+        "points": [
+          {
+            "x": 856.0,
+            "y": 262.0
+          },
+          {
+            "x": 1160.0,
+            "y": 262.0
+          },
+          {
+            "x": 1160.0,
+            "y": 318.0
+          },
+          {
+            "x": 856.0,
+            "y": 318.0
+          }
+        ]
+      },
+      "language": "eng",
+      "language_data_digest": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+      "language_data_license": "unverified",
+      "language_data_version": "unverified",
+      "language_data_version_verified": false,
+      "license_verified": false,
+      "line_id": 1,
+      "observation_id": "957921d0-4512-4f87-bb2a-2b3131439e30",
+      "paragraph_id": 1,
+      "preprocessing_version": "0.1.0",
+      "raw_text": "KITCHEN",
+      "source_digest": "f6beac328306a9993cd569e4e4a0ace8dac3ec102cddd7c47fc78b2ee2a46dab",
+      "source_id": "synthetic-floor-plan-v1",
+      "source_page_index": 0,
+      "word_index": 2
+    },
+    {
+      "block_id": 1,
+      "confidence": 0.9540788299999999,
+      "engine_binary_digest": "c66f0f12ed76f6aa455dac97684bbc86756d6a732380bee09122454cfda3f420",
+      "engine_license": "unverified",
+      "engine_name": "tesseract",
+      "engine_version": "5.5.3.20260724",
+      "engine_version_verified": true,
+      "geometry": {
+        "coordinate_frame": "source_pixel_top_left",
+        "kind": "polygon",
+        "points": [
+          {
+            "x": 908.0,
+            "y": 564.0
+          },
+          {
+            "x": 976.0,
+            "y": 564.0
+          },
+          {
+            "x": 976.0,
+            "y": 616.0
+          },
+          {
+            "x": 908.0,
+            "y": 616.0
+          }
+        ]
+      },
+      "language": "eng",
+      "language_data_digest": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+      "language_data_license": "unverified",
+      "language_data_version": "unverified",
+      "language_data_version_verified": false,
+      "license_verified": false,
+      "line_id": 2,
+      "observation_id": "1c2c27bb-3acf-49bc-9474-2f9ef4a3b15b",
+      "paragraph_id": 1,
+      "preprocessing_version": "0.1.0",
+      "raw_text": "12",
+      "source_digest": "f6beac328306a9993cd569e4e4a0ace8dac3ec102cddd7c47fc78b2ee2a46dab",
+      "source_id": "synthetic-floor-plan-v1",
+      "source_page_index": 0,
+      "word_index": 1
+    },
+    {
+      "block_id": 1,
+      "confidence": 0.9540788299999999,
+      "engine_binary_digest": "c66f0f12ed76f6aa455dac97684bbc86756d6a732380bee09122454cfda3f420",
+      "engine_license": "unverified",
+      "engine_name": "tesseract",
+      "engine_version": "5.5.3.20260724",
+      "engine_version_verified": true,
+      "geometry": {
+        "coordinate_frame": "source_pixel_top_left",
+        "kind": "polygon",
+        "points": [
+          {
+            "x": 1000.0,
+            "y": 562.0
+          },
+          {
+            "x": 1040.0,
+            "y": 562.0
+          },
+          {
+            "x": 1040.0,
+            "y": 618.0
+          },
+          {
+            "x": 1000.0,
+            "y": 618.0
+          }
+        ]
+      },
+      "language": "eng",
+      "language_data_digest": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+      "language_data_license": "unverified",
+      "language_data_version": "unverified",
+      "language_data_version_verified": false,
+      "license_verified": false,
+      "line_id": 2,
+      "observation_id": "80300ebc-555f-4e98-ab31-13cb6964a0ba",
+      "paragraph_id": 1,
+      "preprocessing_version": "0.1.0",
+      "raw_text": "ft",
+      "source_digest": "f6beac328306a9993cd569e4e4a0ace8dac3ec102cddd7c47fc78b2ee2a46dab",
+      "source_id": "synthetic-floor-plan-v1",
+      "source_page_index": 0,
+      "word_index": 2
+    }
+  ],
+  "page_segmentation_mode": 6,
+  "preprocessing_version": "0.1.0",
+  "processed_dimensions": [
+    700,
+    450
+  ],
+  "runtime": {
+    "engine_binary_digest": "c66f0f12ed76f6aa455dac97684bbc86756d6a732380bee09122454cfda3f420",
+    "engine_license": "unverified",
+    "engine_license_verified": false,
+    "engine_version": "5.5.3.20260724",
+    "engine_version_verified": true,
+    "executable_path": "C:\\Program Files\\Tesseract-OCR\\tesseract.exe",
+    "language": "eng",
+    "language_data_digest": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "language_data_license": "unverified",
+    "language_data_license_verified": false,
+    "language_data_version": "unverified",
+    "language_data_version_verified": false
+  },
+  "source_digest": "f6beac328306a9993cd569e4e4a0ace8dac3ec102cddd7c47fc78b2ee2a46dab",
+  "source_dimensions": [
+    1400,
+    900
+  ],
+  "source_id": "synthetic-floor-plan-v1"
+}

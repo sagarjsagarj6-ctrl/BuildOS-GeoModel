@@ -3,6 +3,7 @@ import json
 import os
 import sqlite3
 from contextlib import closing
+from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -42,6 +43,15 @@ class JobFailed(Exception):
     def __init__(self, problem: Problem) -> None:
         super().__init__(problem.code)
         self.problem = problem
+
+
+@dataclass(frozen=True)
+class BlueprintSource:
+    blueprint_id: UUID
+    source_digest: str
+    media_type: str
+    page_count: int
+    path: Path
 
 
 class BlueprintRepository:
@@ -175,6 +185,22 @@ class BlueprintRepository:
     def source_path(self, blueprint_id: UUID) -> Path:
         return self.source_dir / f"{blueprint_id.hex}.source"
 
+    def get_blueprint_source(self, *, tenant_id: str, blueprint_id: UUID) -> BlueprintSource:
+        with closing(self._connect()) as connection:
+            row = connection.execute(
+                "SELECT source_digest, media_type, page_count FROM blueprints "
+                "WHERE blueprint_id = ? AND tenant_id = ?",
+                (str(blueprint_id), tenant_id),
+            ).fetchone()
+        if row is None:
+            raise BlueprintNotFound
+        path = self.source_path(blueprint_id)
+        if path.is_symlink() or not path.is_file():
+            raise FileNotFoundError("immutable source blob is unavailable")
+        return BlueprintSource(
+            blueprint_id, row["source_digest"], row["media_type"], row["page_count"], path
+        )
+
     def create_job(
         self,
         *,
@@ -242,6 +268,19 @@ class BlueprintRepository:
         if row is None:
             raise JobNotFound
         return self._job_response(row)
+
+    def claim_job(self, job_id: UUID) -> bool:
+        """Atomically transition one queued job to running for one worker only."""
+        now = datetime.now(UTC).isoformat()
+        with closing(self._connect()) as connection:
+            with connection:
+                connection.execute("BEGIN IMMEDIATE")
+                changed = connection.execute(
+                    "UPDATE jobs SET status = ?, attempt_count = attempt_count + 1, "
+                    "updated_at = ? WHERE job_id = ? AND status = ?",
+                    (JobStatus.running.value, now, str(job_id), JobStatus.queued.value),
+                ).rowcount
+        return changed == 1
 
     def get_job_result(self, *, tenant_id: str, job_id: UUID) -> dict[str, Any]:
         with closing(self._connect()) as connection:

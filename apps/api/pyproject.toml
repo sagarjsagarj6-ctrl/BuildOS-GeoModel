@@ -10,6 +10,7 @@ dependencies = [
   "uabi-config",
   "uabi-contracts",
   "uabi-image-io",
+  "uabi-perception",
   "uvicorn[standard]>=0.52.1",
 ]
 
@@ -18,6 +19,7 @@ uabi-canonical-model = { workspace = true }
 uabi-config = { workspace = true }
 uabi-contracts = { workspace = true }
 uabi-image-io = { workspace = true }
+uabi-perception = { workspace = true }
 
 [build-system]
 requires = ["hatchling>=1.27"]

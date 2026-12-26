@@ -68,7 +68,7 @@ def test_upload_filename_cannot_escape_source_storage(client, auth_headers) -> N
     assert source_path.read_bytes() == source
 
 
-def test_analysis_job_is_idempotent_and_results_are_not_fabricated(client, auth_headers) -> None:
+def test_analysis_job_fails_explicitly_when_model_is_unavailable(client, auth_headers) -> None:
     source = make_png()
     uploaded = upload(client, auth_headers, source, "floor.png").json()
     blueprint_id = uploaded["blueprint_id"]
@@ -84,10 +84,11 @@ def test_analysis_job_is_idempotent_and_results_are_not_fabricated(client, auth_
     source_path = client.app.state.repository.source_path(UUID(blueprint_id))
     assert source_path.read_bytes() == source
     status = client.get(f"/v1/jobs/{first.json()['job_id']}", headers=auth_headers)
-    assert status.json()["status"] == "queued"
+    assert status.json()["status"] == "failed"
+    assert status.json()["error"]["code"] == "model_unavailable"
     results = client.get(f"/v1/jobs/{first.json()['job_id']}/results", headers=auth_headers)
-    assert results.status_code == 409
-    assert results.json()["code"] == "job_not_complete"
+    assert results.status_code == 503
+    assert results.json()["code"] == "model_unavailable"
 
 
 def test_idempotency_key_cannot_be_reused_for_another_blueprint(client, auth_headers) -> None:

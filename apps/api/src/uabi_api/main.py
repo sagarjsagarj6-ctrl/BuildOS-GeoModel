@@ -7,7 +7,7 @@ from pathlib import Path, PureWindowsPath
 from typing import Annotated
 from uuid import UUID, uuid4
 
-from fastapi import Depends, FastAPI, File, Header, Request, UploadFile
+from fastapi import BackgroundTasks, Depends, FastAPI, File, Header, Request, UploadFile
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.concurrency import run_in_threadpool
@@ -27,6 +27,7 @@ from uabi_api.repository import (
     JobNotComplete,
     JobNotFound,
 )
+from uabi_api.worker import PerceptionWorker
 
 logger = logging.getLogger("uabi.api")
 
@@ -230,6 +231,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app = FastAPI(title="UABI API", version="1.0.0")
     app.state.settings = app_settings
     app.state.repository = BlueprintRepository(app_settings)
+    app.state.perception_worker = PerceptionWorker(app_settings, app.state.repository)
     app.add_middleware(RequestContextMiddleware, settings=app_settings)
 
     @app.exception_handler(ApiProblemError)
@@ -309,6 +311,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     async def analyze_blueprint(
         blueprint_id: UUID,
+        background_tasks: BackgroundTasks,
         principal: Annotated[Principal, Depends(get_principal)],
         repository: Annotated[BlueprintRepository, Depends(get_repository)],
         idempotency_key: Annotated[str, Header(alias="Idempotency-Key")],
@@ -325,11 +328,16 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 "Idempotency-Key must be 1-128 safe ASCII characters.",
             )
         try:
-            return repository.create_job(
+            job = repository.create_job(
                 tenant_id=principal.tenant_id,
                 blueprint_id=blueprint_id,
                 idempotency_key=idempotency_key,
             )
+            if job.status is JobStatus.queued:
+                background_tasks.add_task(
+                    app.state.perception_worker.run, job.job_id, blueprint_id, principal.tenant_id
+                )
+            return job
         except BlueprintNotFound as error:
             raise ApiProblemError(
                 404, "not_found", "Not found", "The blueprint was not found."

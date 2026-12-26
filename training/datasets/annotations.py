@@ -205,6 +205,27 @@ class AnnotationStore:
         except ValidationError as error:
             raise RuntimeError("stored annotation failed contract validation") from error
 
+    def list_dataset(self, dataset_id: str, dataset_version: str) -> list[Annotation]:
+        """Return immutable annotation snapshots for one exact dataset version."""
+        with self._connect() as connection:
+            rows = connection.execute(
+                "SELECT payload_json FROM annotations ORDER BY annotation_id"
+            ).fetchall()
+        try:
+            annotations = [Annotation.model_validate_json(row["payload_json"]) for row in rows]
+        except ValidationError as error:
+            raise RuntimeError("stored annotation failed contract validation") from error
+        return [
+            entry
+            for entry in annotations
+            if entry.dataset_id == dataset_id and entry.dataset_version == dataset_version
+        ]
+
+    @staticmethod
+    def validate_source(annotation: Annotation, dataset: DatasetManifest) -> None:
+        """Recheck source digest, page, frame, and geometry against a loaded manifest."""
+        AnnotationStore._validate_source(annotation, dataset)
+
     def history(self, annotation_id: UUID) -> list[AnnotationReviewEvent]:
         with self._connect() as connection:
             exists = connection.execute(
